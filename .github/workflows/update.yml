@@ -12,7 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download and Merge
         run: |
-          curl -sL https://githubusercontent.com | grep -v '^$' > merged_china_list.txt
+          curl -sL https://raw.githubusercontent.com/17mon/china_ip_list/master/china_ip_list.txt
+ | grep -v '^$' > merged_china_list.txt
           cat custom.txt | grep -v '^$' >> merged_china_list.txt
       - name: Commit and Push
         run: |
